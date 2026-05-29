@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!-- saved from url=(0037)http://127.0.0.1:5500/Untitled-1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development Guide</title>
+<link href="./day 1_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #1e1e2e;
+    --accent1: #7c6fff;
+    --accent2: #ff6b6b;
+    --accent3: #43e97b;
+    --accent4: #f7971e;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --card: #16162a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,111,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,111,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 24px 80px; }
+
+  header {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    border: 1px solid var(--accent1);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    animation: fadeUp .5s ease both;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    animation: fadeUp .5s .1s ease both;
+  }
+  h1 span { color: var(--accent1); }
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    animation: fadeUp .5s .2s ease both;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 40px 0 0;
+    animation: fadeUp .5s .3s ease both;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .flow-step .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent1);
+    flex-shrink: 0;
+  }
+  .flow-step:nth-child(2) .dot { background: var(--accent3); }
+  .flow-step:nth-child(3) .dot { background: var(--accent4); }
+  .flow-step:nth-child(4) .dot { background: var(--accent2); }
+  .flow-step:nth-child(5) .dot { background: #64c8ff; }
+  .flow-arrow {
+    color: var(--border);
+    margin: 0 8px;
+    font-size: 16px;
+  }
+
+  .section { margin-top: 72px; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    position: relative;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 40px;
+    background: var(--accent1);
+    margin-top: 6px;
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 20px;
+    transition: border-color .25s, transform .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--card-accent, var(--accent1));
+  }
+  .card:hover { border-color: var(--card-accent, var(--accent1)); transform: translateY(-2px); }
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--card-accent, var(--accent1));
+  }
+  .card p { font-size: 12.5px; color: var(--muted); }
+
+  .a2 { --card-accent: var(--accent2); }
+  .a3 { --card-accent: var(--accent3); }
+  .a4 { --card-accent: var(--accent4); }
+  .a5 { --card-accent: #64c8ff; }
+  .a6 { --card-accent: #f093fb; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){ .two-col { grid-template-columns: 1fr; } }
+
+  .info-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 20px;
+  }
+  .info-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+  }
+  .badge-sql  { background: rgba(67,233,123,.12); color: var(--accent3); }
+  .badge-nosql { background: rgba(255,107,107,.12); color: var(--accent2); }
+  .db-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .db-name { color: var(--text); font-weight: 500; min-width: 90px; }
+
+  .api-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .api-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 12.5px;
+  }
+  .api-item strong { display: block; font-family: 'Syne', sans-serif; font-size: .85rem; margin-bottom: 4px; color: var(--accent4); }
+
+  .versus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:540px){ .versus-grid { grid-template-columns: 1fr; } }
+
+  .vs-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 20px;
+  }
+  .vs-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .vs-card ul { list-style: none; }
+  .vs-card ul li {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .vs-card ul li:last-child { border-bottom: none; }
+  .vs-card ul li::before { content: '→'; flex-shrink: 0; }
+
+  .internet-card h3 { color: var(--accent2); }
+  .internet-card { border-top: 2px solid var(--accent2); }
+  .internet-card ul li::before { color: var(--accent2); }
+
+  .web-card h3 { color: var(--accent1); }
+  .web-card { border-top: 2px solid var(--accent1); }
+  .web-card ul li::before { color: var(--accent1); }
+
+  .graphics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:540px){ .graphics-row { grid-template-columns: 1fr; } }
+
+  .conclusion {
+    margin-top: 72px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 36px 28px;
+    border-top: 2px solid var(--accent1);
+  }
+  .conclusion h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .conclusion p { font-size: 13px; color: var(--muted); max-width: 640px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="tag">Course Notes</div>
+    <h1>Web <span>Development</span><br>Fundamentals</h1>
+    <p class="hero-sub">An overview of how web applications are built — from frontend to backend, databases, APIs, and the Internet itself.</p>
+    <div class="flow">
+      <div class="flow-step"><span class="dot"></span>User (Browser)</div>
+      <span class="flow-arrow">›</span>
+      <div class="flow-step"><span class="dot"></span>Web Server</div>
+      <span class="flow-arrow">›</span>
+      <div class="flow-step"><span class="dot"></span>Backend Logic</div>
+      <span class="flow-arrow">›</span>
+      <div class="flow-step"><span class="dot"></span>Database</div>
+      <span class="flow-arrow">›</span>
+      <div class="flow-step"><span class="dot"></span>Response (HTTPS)</div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-label">01 — Client Side</div>
+    <div class="section-title">Frontend Development</div>
+    <div class="cards">
+      <div class="card a3">
+        <div class="card-name">HTML</div>
+        <p>HyperText Markup Language — defines the structure and content of web pages using elements, tags, and attributes.</p>
+      </div>
+      <div class="card a5">
+        <div class="card-name">CSS</div>
+        <p>Cascading Style Sheets — controls colors, fonts, layouts, and responsive design, independent of HTML structure.</p>
+      </div>
+      <div class="card a4">
+        <div class="card-name">JavaScript</div>
+        <p>Adds interactivity to web pages — handles buttons, animations, and form validation in the browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">02 — Server Side</div>
+    <div class="section-title">Backend Development</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-name">JavaScript / Node.js</div>
+        <p>Node.js allows JavaScript to run on the server, enabling fast and scalable back-end applications.</p>
+      </div>
+      <div class="card a2">
+        <div class="card-name">PHP</div>
+        <p>Server-side scripting language mainly used for web development and generating dynamic websites.</p>
+      </div>
+      <div class="card a3">
+        <div class="card-name">Python</div>
+        <p>Simple, powerful language used for web development, automation, and AI applications.</p>
+      </div>
+      <div class="card a4">
+        <div class="card-name">Java</div>
+        <p>Widely used, scalable language popular for enterprise-level and large-scale web applications.</p>
+      </div>
+      <div class="card a5">
+        <div class="card-name">Ruby</div>
+        <p>Object-oriented language known for its clean, human-readable syntax and developer productivity.</p>
+      </div>
+      <div class="card a6">
+        <div class="card-name">Golang (Go)</div>
+        <p>Fast, statically typed language by Google, designed for efficient and scalable applications.</p>
+      </div>
+      <div class="card a2">
+        <div class="card-name">C#</div>
+        <p>Modern object-oriented language used for web and desktop applications on Microsoft platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">03 — Data Storage</div>
+    <div class="section-title">Databases</div>
+    <div class="two-col">
+      <div class="info-block">
+        <h3>SQL / Relational <span class="badge badge-sql">SQL</span></h3>
+        <div class="db-item"><span class="db-name">MySQL</span><span>Open-source relational DB known for reliability and performance.</span></div>
+        <div class="db-item"><span class="db-name">PostgreSQL</span><span>Advanced relational DB supporting complex queries and high reliability.</span></div>
+      </div>
+      <div class="info-block">
+        <h3>NoSQL <span class="badge badge-nosql">NoSQL</span></h3>
+        <div class="db-item"><span class="db-name">MongoDB</span><span>Document-based NoSQL database storing data in JSON-like format.</span></div>
+        <div class="db-item"><span class="db-name">Cassandra</span><span>Scalable NoSQL DB designed for handling very large amounts of data.</span></div>
+        <div class="db-item"><span class="db-name">Redis</span><span>In-memory database used for caching and real-time applications.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">04 — Communication</div>
+    <div class="section-title">APIs &amp; Data Exchange</div>
+    <div class="api-grid">
+      <div class="api-item">
+        <strong>API</strong>
+        Lets different components (frontend, backend, third-party) communicate and exchange information efficiently.
+      </div>
+      <div class="api-item">
+        <strong>JSON</strong>
+        JavaScript Object Notation — a lightweight, widely-used format for structuring and transmitting data via APIs.
+      </div>
+      <div class="api-item">
+        <strong>XML</strong>
+        Extensible Markup Language — a human- and machine-readable format for encoding structured documents and data.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">05 — Workflow</div>
+    <div class="section-title">Version Control &amp; Deployment</div>
+    <div class="cards">
+      <div class="card a3">
+        <div class="card-name">Version Control</div>
+        <p>Tracks and manages changes in the codebase. Essential for team collaboration (e.g., Git).</p>
+      </div>
+      <div class="card a5">
+        <div class="card-name">Deployment</div>
+        <p>Publishes the web application online so it's accessible to users anywhere.</p>
+      </div>
+      <div class="card a4">
+        <div class="card-name">Automation (CI/CD)</div>
+        <p>Modern workflows combine version control and deployment for efficiency, reliability, and smooth releases.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">06 — Visuals</div>
+    <div class="section-title">Graphics on the Web</div>
+    <div class="graphics-row">
+      <div class="card a6">
+        <div class="card-name">Canvas</div>
+        <p>HTML &lt;canvas&gt; element used to draw 2D/3D graphics dynamically via JavaScript.</p>
+      </div>
+      <div class="card a2">
+        <div class="card-name">SVG</div>
+        <p>Scalable Vector Graphics — vector-based graphics defined in XML. Resolution-independent and styleable with CSS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">07 — Core Concepts</div>
+    <div class="section-title">Internet vs. Web</div>
+    <div class="versus-grid">
+      <div class="vs-card internet-card">
+        <h3>🌐 The Internet</h3>
+        <ul>
+          <li>Global network of interconnected computers</li>
+          <li>Infrastructure / Hardware layer</li>
+          <li>Uses TCP or UDP protocols</li>
+          <li>Any port can be used (e.g., port 90)</li>
+          <li>Established as a major network around 1995</li>
+        </ul>
+      </div>
+      <div class="vs-card web-card">
+        <h3>🕸 The Web (WWW)</h3>
+        <ul>
+          <li>Collection of digital pages on the Internet</li>
+          <li>Service / Software layer</li>
+          <li>Uses HTTP protocol (port 80)</li>
+          <li>Data transmitted as HTML, CSS, JS</li>
+          <li>Accessed via browsers (Chrome, Firefox…)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="conclusion">
+    <h2>Conclusion</h2>
+    <p>
+      The Internet is the global hardware infrastructure — millions of computers connected, using various protocols to communicate.
+      The World Wide Web is a service built on top of it: a massive collection of digital pages accessed via HTTP.
+      Web development bridges these layers, combining frontend technologies (HTML, CSS, JS) with backend logic, databases, and APIs
+      to create the websites and applications people use every day.
+    </p>
+  </div>
+
+</div>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
